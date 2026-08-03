@@ -13,7 +13,7 @@ outputs from the DeepVariant WES +2 kb-padded pipeline (GRCh38, 127 samples).
 | # | Dataset | Status | File(s) here |
 |---|---------|--------|--------------|
 | 1 | Per-population allele frequencies, clinically actionable variants | ✅ included | `supp_table_actionable_variant_freqs.tsv` |
-| 2 | The 173 highly differentiated variants (HDVs) | ✅ included | `supp_table_hdvs.tsv` |
+| 2 | The 174 highly differentiated variants (HDVs) | ✅ included | `supp_table_hdvs.tsv` |
 | 3 | Novel pharmacogene variant catalogue | ✅ included | `supp_table_novel_pgx_catalogue.tsv` |
 | 4 | PyPGx diplotype / metaboliser calls | ✅ included | `pypgx_phenotypes_by_population.csv`, `supp_table_S3_pypgx_phenotypes.csv`, `pgx_star_allele_summary.tsv`, `nat2_phased_acetylator_phenotypes.tsv` |
 | 5 | HLA typing results (pharmacorelevant alleles) | ✅ included (summary) | `table9_hla_alleles.csv` |
@@ -30,12 +30,23 @@ supersedes the buggy `manuscript_data/tables/table6_from_genotypes.csv` /
 is chr10:99851537). `--` = not reliably callable (monomorphic / outside capture
 / insufficient depth), per the manuscript footnotes.
 
-**2 — `supp_table_hdvs.tsv`** (173 highly differentiated variants, 121
+**2 — `supp_table_hdvs.tsv`** (174 highly differentiated variants, 121
 genes). rsID, locus, gene, effect, overall AiBST AF, all 12 per-population AFs,
 and max pairwise F_ST + the population pair driving it (from
-`pgx_max_fst_per_variant.tsv`; 80/173 have an F_ST value, the rest `.`). The 173
-variants span 121 unique genes, matching the manuscript's 173 HDVs (deduplicated
+`pgx_max_fst_per_variant.tsv`; 81/174 have an F_ST value, the rest `.`). The 174
+variants span 121 unique genes, matching the manuscript's 174 HDVs (deduplicated
 from 179 raw records: 6 byte-identical duplicates removed).
+
+**Note on the 174th variant (`ABCC2` rs8187710, chr10:99851537).** The
+per-population `.frq` extraction that feeds F_ST/Fisher dropped a contiguous
+block of variants that are present in the joint VCF, so rs8187710 never reached
+the HDV detection inputs and was initially excluded. A faithful re-run of the
+detection stages confirmed it is a genuine HDV (max pairwise F_ST 0.337 between
+ZWD and ZWS), taking the count from 173 to 174. Its row was added from that
+re-run; the eight populations with n >= 8 match the independently recomputed
+per-population frequencies exactly. **174 is therefore a lower bound** — the same
+extraction dropout affects other positions whose HDV status has not been
+re-checked.
 
 **3 — `supp_table_novel_pgx_catalogue.tsv`** (470 novel pharmacogene variants,
 all-population definition, ≈ the manuscript's 469). Locus, gene, effect, overall
