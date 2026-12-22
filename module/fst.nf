@@ -167,7 +167,7 @@ process combine_fst_mean_weir_estimates {
     script:
         csv_out = "${dataset}_2pops_mean_weir_fst_all.csv"
         """
-        echo -e 'POP1\\tPOP1\\tWeighted_FST' > ${csv_out}
+        echo -e 'POP1\\tPOP2\\tWeighted_FST' > ${csv_out}
         cat ${csv_files.join(' ')} >> ${csv_out}
         """
 }

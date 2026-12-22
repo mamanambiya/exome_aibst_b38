@@ -42,6 +42,7 @@ authors:
   - given-names: Collen
     family-names: Masimirembwa
     affiliation: African Institute of Biomedical Science and Technology
+    orcid: "https://orcid.org/0000-0002-4053-212X"
 repository-code: https://github.com/mamanambiya/exome_aibst_b38
 license: MIT
 keywords:
