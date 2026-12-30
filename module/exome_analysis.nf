@@ -228,7 +228,7 @@ process combine_csv_simple {
     script:
         csv_out = "${dataset}_all.csv"
         """
-        echo -e 'POP1\\tPOP1\\tWeighted FST' > ${csv_out}
-        cat ${csv_files.join(' ')} >> ${site}
+        echo -e 'POP1\\tPOP2\\tWeighted FST' > ${csv_out}
+        cat ${csv_files.join(' ')} >> ${csv_out}
         """
 }

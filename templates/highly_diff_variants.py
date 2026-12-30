@@ -48,6 +48,9 @@ def highly_diff(frq_file, outFile):
         freqs = []
         freqs1 = []
         dataset = ''
+        maf = None
+        maf_fold_up = None
+        maf_fold_down = None
         for data in header:
             if '_MAF_' in data:
                 maf = float(datas[idx][data])
@@ -64,6 +67,10 @@ def highly_diff(frq_file, outFile):
                     freqs.append(float(allele_frq))
                     if len(data.split('_')) <= 2:
                         freqs1.append(float(allele_frq))
+
+        if maf_fold_up is None:
+            print('WARNING: variant row %s has no *_MAF_* column; skipped' % idx)
+            continue
 
         # Upstream
         if len(freqs) > 0 and maf_fold_up > 0 and not all(frq == 0 for frq in freqs) and len([resp for resp in [maf_fold_up >= frq for frq in freqs if frq > 0.0] if resp]) >= 3:
@@ -106,7 +113,7 @@ def highly_diff(frq_file, outFile):
             diffs = []
             n = 0
             for frq in freqs1:
-                if frq != 0 and maf_fold_up <= frq:
+                if frq != 0 and maf_fold_down <= frq:
                     n += 1
             if n >= int(len(freqs)/2):
                 results_up_top.append(idx)
@@ -143,10 +150,14 @@ def highly_diff(frq_file, outFile):
     for group in sorted(results_up, reverse=True):
         for idx in results_up[group]:
             data = []
+            ac = None
             for col in header:
                 data.append(str(datas[idx][col]))
                 if '_AC_' in col:
                     ac = float(datas[idx][col])
+            if ac is None:
+                print('WARNING: variant row %s has no *_AC_* column; skipped' % idx)
+                continue
             if ';' in data[0]:
                 snps = data[0].split(';')
                 for snp in snps:
@@ -163,16 +174,16 @@ def highly_diff(frq_file, outFile):
             if CLNDN != '' and CLNDN != '.':
                 if ';' in data[0]:
                     snps = data[0].split(';')
-                    for snp in snps:
+                    for snp_i in snps:
                         out_CLNDN.writelines(
-                            '\\t'.join([snp] + data[1:])+'\\n')
+                            '\\t'.join([snp_i] + data[1:])+'\\n')
                 else:
                     out_CLNDN.writelines('\\t'.join(data)+'\\n')
                 if idx in results_up_top and ac >= 2:
                     if ';' in data[0]:
                         snps = data[0].split(';')
-                        for snp in snps:
-                            results[snp] = [snp] + data[1:]
+                        for snp_i in snps:
+                            results[snp_i] = [snp_i] + data[1:]
                     else:
                         results[snp] = [snp] + data[1:]
 
@@ -188,10 +199,14 @@ def highly_diff(frq_file, outFile):
     for group in sorted(results_down, reverse=True):
         for idx in results_down[group]:
             data = []
+            ac = None
             for col in header:
                 data.append(str(datas[idx][col]))
                 if '_AC_' in col:
                     ac = float(datas[idx][col])
+            if ac is None:
+                print('WARNING: variant row %s has no *_AC_* column; skipped' % idx)
+                continue
             if ';' in data[0]:
                 snps = data[0].split(';')
                 for snp in snps:
@@ -208,16 +223,16 @@ def highly_diff(frq_file, outFile):
             if CLNDN != '' and CLNDN != '.':
                 if ';' in data[0]:
                     snps = data[0].split(';')
-                    for snp in snps:
+                    for snp_i in snps:
                         out_CLNDN.writelines(
-                            '\\t'.join([snp] + data[1:])+'\\n')
+                            '\\t'.join([snp_i] + data[1:])+'\\n')
                 else:
                     out_CLNDN.writelines('\\t'.join(data)+'\\n')
                 if idx in results_up_top and ac >= 2:
                     if ';' in data[0]:
                         snps = data[0].split(';')
-                        for snp in snps:
-                            results[snp] = [snp] + data[1:]
+                        for snp_i in snps:
+                            results[snp_i] = [snp_i] + data[1:]
                     else:
                         results[snp] = [snp] + data[1:]
                 n += 1
