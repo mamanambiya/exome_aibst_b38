@@ -1,0 +1,8 @@
+##fileformat=VCFv4.2
+##contig=<ID=chr10>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chr10	1000	rs1	A	G	.	PASS	.
+chr10	1100	rs2	C	T	.	PASS	.
+chr10	1200	rs3	G	A	.	PASS	.
+chr10	1300	rs4	T	C	.	PASS	.
+chr10	1400	rs5	A	C	.	PASS	.
