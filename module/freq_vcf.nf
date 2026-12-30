@@ -218,18 +218,21 @@ process get_freq_3 {
 
 process get_freq_3_3 {
     tag "frq_${dataset}_${chrm}"
-    publishDir "${params.outDir}/freq/${dataset}/", mode:'copy', pattern:'*.frq'
+    publishDir "${params.outDir}/freq/${dataset}/", mode:'copy', pattern:'*.{frq,sites_check.tsv}'
     label "bigmem"
 
     input:
         tuple val(dataset), file(vcf_file), val(group), val(chrm), file(pvalue_file), file(fst_file), file(pop_mafs_vcf), file(pop_mafs_tbi)
 
     output:
-        tuple val(dataset), file(frq_file), val(chrm), file(pvalue_file), file(fst_file)
+        tuple val(dataset), file(frq_file), val(chrm), file(pvalue_file), file(fst_file), emit: freq
+        tuple val(dataset), val(chrm), file(site_report), emit: site_check
 
     script:
         base = file(vcf_file.baseName).baseName
         frq_file = "${base}.frq"
+        site_report = "${base}.sites_check.tsv"
+        site_check_mode = params.freq_site_check ?: 'error'
         """
         set -o pipefail
         tabix -f ${vcf_file}
@@ -252,6 +255,11 @@ process get_freq_3_3 {
         SnpSift extractFields - -e "0.0" \
             ID CHROM POS REF ALT ANN[0].GENE ANN[0].EFFECT AC MAF AF AIBST_MAF AF_TGP AF_joint_afr AF_EXAC AF_ESP KNL_MAF KNK_MAF KNM_MAF KNP_MAF NGI_MAF NGH_MAF NGY_MAF TZA_MAF TZB_MAF SAV_MAF ZWD_MAF ZWS_MAF CLNDISDB CLNDN CLNSIG | \
             tail -n+2 >> ${frq_file}
+
+        # Every biallelic SNP that goes in must come out; params.freq_site_check = 'warn' reports without failing
+        bcftools view -m2 -M2 -v snps annotated.vcf.gz | \
+        bcftools query -f '%CHROM\\t%POS\\t%REF\\t%ALT\\n' > expected_sites.txt
+        check_freq_sites.sh expected_sites.txt ${frq_file} ${site_report} ${site_check_mode}
         """
 }
 
