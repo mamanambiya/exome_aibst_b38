@@ -1,0 +1,6 @@
+#CHRM:POS	CHROM	POS	REF	ALT	GENE
+rs1	chr10	1000	A	G	X
+rs2	chr10	1100	C	T	X
+rs3	chr10	1200	G	A	X
+rs4	chr10	1300	T	C	X
+rs5	chr10	1400	A	C	X

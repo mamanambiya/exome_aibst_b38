@@ -991,7 +991,7 @@ workflow hdv_pgx_pop {
 
         // Calculate frequencies
         get_freq_3_3(freq_input)
-        split_id_freq_2(get_freq_3_3.out)
+        split_id_freq_2(get_freq_3_3.out.freq)
 
         // HDV parameters
         def fold_ch = Channel.of(2)
