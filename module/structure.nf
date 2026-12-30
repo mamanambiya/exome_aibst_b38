@@ -4,19 +4,13 @@ nextflow.enable.dsl=2
 """
 Author: Mamana M.
 Affiliation: University of Cape Town
-Aim: A simple nextflow workflow to download and process 1000 Genomes project data.
+Aim: LD-prune variants, run smartpca and plot PCA by population group.
 Date: Mon June 8 14:03:11 CET 2015
 Run: 
 
 Latest modification:
   - TODO
 """
-
-// Show help message
-if (params.help){
-    helpMessage()
-    exit 0
-}
 
 process pruning_vcf1 {
     tag "pruning_${dataset}"

@@ -4,7 +4,7 @@ nextflow.enable.dsl=2
 """
 Author: Mamana M.
 Affiliation: University of Cape Town
-Aim: A simple nextflow workflow to download and process 1000 Genomes project data.
+Aim: Compute Weir and Cockerham F_ST between populations and plot the F_ST matrix.
 Date: Mon June 8 14:03:11 CET 2015
 Run: 
 
@@ -13,12 +13,6 @@ Latest modification:
 """
 
 scratch_dir = params.scratch_dir
-
-// Show help message
-if (params.help){
-    helpMessage()
-    exit 0
-}
 
 process fst_analysis {
    tag "fst_${pops}_${dataset}"

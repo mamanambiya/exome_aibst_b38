@@ -4,19 +4,13 @@ nextflow.enable.dsl=2
 """
 Author: Mamana M.
 Affiliation: University of Cape Town
-Aim: A simple nextflow workflow to download and process 1000 Genomes project data.
+Aim: Filter dataset VCFs and extract variant sites for downstream steps.
 Date: Mon June 8 14:03:11 CET 2015
 Run: 
 
 Latest modification:
   - TODO
 """
-
-// Show help message
-if (params.help){
-    helpMessage()
-    exit 0
-}
 
 process dataset_qc_alt {
     tag "target_qc_${dataset_name}_${chrm}"

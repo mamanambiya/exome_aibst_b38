@@ -8,7 +8,7 @@ data from African populations, with a focus on pharmacogenomic (PGx) variants,
 population structure, and highly differentiated variants (HDV).
 
 This repository contains the analysis pipeline and scripts underlying the
-manuscript *"Pharmacogenomic diversity across 12 African populations"* (Mbiyavanga
+manuscript *"Pharmacogene variation in 12 African populations from exome sequencing"* (Mbiyavanga
 et al.). Whole-exome sequencing data are deposited in the European
 Genome-phenome Archive (EGA) under accession **EGAS00001008456** (controlled
 access).
@@ -122,8 +122,8 @@ If you use this pipeline, please cite both the software and the manuscript:
 > **Software:** Mbiyavanga M, et al. *African Exome Analysis Workflow.*
 > Zenodo. <https://doi.org/10.5281/zenodo.20639159>
 >
-> **Manuscript:** Mbiyavanga M, et al. *Pharmacogenomic diversity across 12
-> African populations.* (manuscript in preparation).
+> **Manuscript:** Mbiyavanga M, et al. *Pharmacogene variation in 12 African
+> populations from exome sequencing.* (manuscript in preparation).
 
 ## Contact
 
