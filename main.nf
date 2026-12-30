@@ -31,6 +31,38 @@
 
 nextflow.enable.dsl=2
 
+def helpMessage() {
+    log.info """
+    African Exome Analysis Workflow
+
+    Usage:
+        nextflow run main.nf -profile singularity,slurm \\
+            -c ILIFU/exome_analysis_nextflow.config -c ILIFU/dv_wes_padded_2kb.config
+
+    Parameters are set in the config files. The main ones:
+        dataset_files        [name, VCF glob, sample CSV, comma-separated populations]
+        dataset_groups       [group name, comma-separated populations]
+        chromosomes          Chromosomes to process (default 1-22)
+        chunk_size           VCF chunk size in bp
+        outDir               Output directory
+        dbsnp_vcf, clinvar   Annotation VCFs (bgzipped, with .tbi)
+        use_cosmic, cosmic   Annotate with COSMIC (off by default)
+        mafs_annotations     [name, VCF path pattern] population frequency sources
+        gene_lists           [name, BED] gene sets, e.g. the PGx genes
+        FST_TEST, fst_cutoff Populations and F_ST cut-off for HDV analysis
+        run_pgx_calling      PyPGx star-allele calling (needs joint_vcf, fasta, sarek_bam_dir)
+        run_hla_typing       HLA typing from sarek_bam_dir BAMs
+        run_admixture        ADMIXTURE from admixture_k_min to admixture_k_max
+        run_selection_scans  iHS, XP-EHH and Tajima's D
+        help                 Print this message and exit
+    """.stripIndent()
+}
+
+if (params.help) {
+    helpMessage()
+    exit 0
+}
+
 /*
 ========================================================================================
     MODULE IMPORTS

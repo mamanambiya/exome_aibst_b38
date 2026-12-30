@@ -1,8 +1,7 @@
 # Extended data — supplementary datasets
 
 Summary-level datasets underlying the figures and tables of the manuscript
-*Whole-exome sequencing of 12 African populations reveals up to 4.9-fold variation
-in predicted drug toxicity risk for essential medicines.*
+*Pharmacogene variation in 12 African populations from exome sequencing.*
 
 Raw whole-exome sequencing data are under EGA controlled access
 (accession **EGAS00001008456**). The files here are derived, summary-level
